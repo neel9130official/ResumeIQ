@@ -1,0 +1,275 @@
+/* ---------- THEME VARIABLES ---------- */
+:root {
+    --bg: #0b1220;
+    --card: #020617;
+    --text: #e6f1ff;
+    --subtext: #94a3b8;
+    --accent: #38bdf8;
+    --border: #1e293b;
+}
+
+body.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #020617;
+    --subtext: #475569;
+    --accent: #2563eb;
+    --border: #cbd5f5;
+}
+
+/* ---------- GLOBAL ---------- */
+body {
+    background: var(--bg);
+    font-family: "Segoe UI", sans-serif;
+    color: var(--text);
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 40px 30px;
+}
+
+h1 {
+    color: var(--accent);
+}
+
+.subtitle {
+    color: var(--subtext);
+    margin-bottom: 25px;
+}
+
+/* ---------- FORM ---------- */
+textarea, input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 30px;
+    background: linear-gradient(90deg, var(--accent), #1d4ed8);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+}
+
+.main .score {
+    font-size: 48px;
+    color: var(--accent);
+}
+
+/* ---------- GRID ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- PROGRESS ---------- */
+.progress {
+    background: var(--border);
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.bar {
+    height: 100%;
+}
+
+.green { background: #22c55e; }
+.yellow { background: #facc15; }
+.red { background: #ef4444; }
+
+.missing {
+    margin-top: 10px;
+    color: #f87171;
+}
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+/* ---------- CURVY ARROW UPLOAD ---------- */
+.upload-box-curvy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: var(--card);
+    border: 2px dashed var(--border);
+    border-radius: 18px;
+    padding: 35px 20px;
+    margin: 25px 0;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.upload-box-curvy:hover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.06);
+}
+
+.upload-icon-curvy {
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.upload-box-curvy:hover .upload-icon-curvy {
+    transform: translateY(-4px);
+}
+
+.upload-text {
+    text-align: center;
+}
+
+.upload-text .main-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.upload-text .sub-text {
+    font-size: 13px;
+    color: var(--subtext);
+}
+
+.file-name {
+    font-size: 14px;
+    color: var(--accent);
+    margin-top: 6px;
+}
+
+/* Button already styled earlier */
+.brand-name {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.brand-name .accent {
+    color: var(--accent);
+}
+
+.hook-line {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 5px;
+    color: var(--text);
+}
+.dev-credit {
+    margin-top: -6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--subtext);
+}
+
+.dev-credit a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.dev-credit a:hover {
+    text-decoration: underline;
+}
+.analyze-btn {
+    width: 100%;
+    max-width: 420px;   /* controls maximum size */
+    margin: 0 auto;     /* centers it */
+    display: block;
+}
+/* ---------- DISABLED ANALYZE BUTTON ---------- */
+.analyze-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: linear-gradient(90deg, #64748b, #475569);
+}
+/* ---------- LOADING OVERLAY ---------- */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+/* Popup */
+.loading-popup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.loading-popup p {
+    margin: 12px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.loading-popup span {
+    font-size: 13px;
+    color: var(--subtext);
+}
+
+/* Spinner */
+.spinner {
+    width: 46px;
+    height: 46px;
+    border: 4px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

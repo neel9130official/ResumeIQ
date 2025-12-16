@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ResumeIQ | ATS Resume Score Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<!-- ================= LOADING OVERLAY ================= -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-popup">
+        <div class="spinner"></div>
+        <p>Analyzing your resume…</p>
+        <span>ATS scoring in progress</span>
+    </div>
+</div>
+
+<body>
+
+<!-- ================= THEME TOGGLE ================= -->
+<div class="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">🌙</span>
+</div>
+
+<div class="container">
+
+    <!-- ================= HEADER / HERO ================= -->
+    <h1 class="brand-name">
+        Resume<span class="accent">IQ</span>
+    </h1>
+
+    <!-- 👇 Developer credit (NEW) -->
+    <p class="dev-credit">
+        Developed by
+        <a href="https://neelsresume.netlify.app/"
+           target="_blank"
+           rel="noopener">
+            Neelkanth
+        </a>
+    </p>
+
+    <p class="hook-line">
+        Know how recruiters see your resume — before they do.
+    </p>
+
+    <p class="subtitle">
+        AI-powered ATS scoring & resume intelligence in seconds
+    </p>
+
+    <!-- ================= UPLOAD FORM ================= -->
+    <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+
+
+        <!-- Curvy Arrow Upload -->
+        <label class="upload-box-curvy">
+            <input type="file" name="resume" id="resumeInput" hidden required>
+
+            <div class="upload-icon-curvy">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 16V4M12 4L7 9M12 4L17 9"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M20 16C20 19.314 16.418 22 12 22C7.582 22 4 19.314 4 16"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="upload-text">
+                <span class="main-text">Upload your resume</span>
+                <span class="sub-text">PDF only · ATS compatible · Secure</span>
+            </div>
+
+            <div class="file-name" id="fileName">No file selected</div>
+        </label>
+
+        <button class="analyze-btn" id="analyzeBtn" disabled>
+    Check ATS Score
+</button>
+
+    </form>
+
+    <!-- ================= RESULTS ================= -->
+    {% if result %}
+
+    <div class="card main">
+        <h2>ATS Compatibility Score</h2>
+        <div class="score">{{ result.overall }}%</div>
+    </div>
+
+    <div class="grid">
+        {% for sec, data in result.sections.items() %}
+        <div class="card">
+            <h3>{{ sec.capitalize() }}</h3>
+
+            <div class="progress">
+                <div class="bar {{ data.color }}" style="width: {{ data.score }}%"></div>
+            </div>
+
+            <p>Status: <b>{{ data.level }}</b></p>
+
+            {% if data.missing %}
+            <p class="missing">Missing ATS Keywords</p>
+            <ul>
+                {% for k in data.missing %}
+                <li>{{ k }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if result.recommendations %}
+    <div class="card">
+        <h2>AI Resume Improvement Suggestions</h2>
+
+        {% for sec, text in result.recommendations.items() %}
+            <h4>{{ sec.capitalize() }}</h4>
+            <p>{{ text }}</p>
+        {% endfor %}
+
+        <a href="/download">
+            <button style="margin-top:15px">Download AI Feedback</button>
+        </a>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+/* ---------- FILE NAME PREVIEW ---------- */
+const input = document.getElementById("resumeInput");
+const fileName = document.getElementById("fileName");
+
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+input.addEventListener("change", () => {
+    if (input.files.length > 0) {
+        fileName.textContent = input.files[0].name;
+        analyzeBtn.disabled = false;   // ✅ enable button
+    } else {
+        fileName.textContent = "No file selected";
+        analyzeBtn.disabled = true;    // ❌ disable button
+    }
+});
+
+function showLoading() {
+    document.getElementById("loadingOverlay").style.display = "flex";
+}
+
+
+/* ---------- THEME TOGGLE ---------- */
+function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById("theme-icon");
+
+    body.classList.toggle("light");
+
+    if (body.classList.contains("light")) {
+        icon.textContent = "🌞";
+        localStorage.setItem("theme", "light");
+    } else {
+        icon.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+    }
+}
+
+window.onload = () => {
+    const savedTheme = localStorage.getItem("theme");
+    const icon = document.getElementById("theme-icon");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light");
+        icon.textContent = "🌞";
+    }
+};
+</script>
+
+</body>
+</html>
